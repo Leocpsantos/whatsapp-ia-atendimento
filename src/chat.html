@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet Caju · simulador</title>
+<style>
+body{font:15px system-ui,sans-serif;background:#efeae2;margin:0;display:flex;justify-content:center}
+main{width:min(480px,100%);height:100vh;display:flex;flex-direction:column}
+header{background:#075e54;color:#fff;padding:14px 16px;font-weight:600}
+#log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:80%;padding:8px 12px;border-radius:10px;white-space:pre-wrap}
+.me{align-self:flex-end;background:#d9fdd3}.bot{align-self:flex-start;background:#fff}
+form{display:flex;gap:8px;padding:10px;background:#f0f0f0}input{flex:1;padding:10px;border:1px solid #ccc;border-radius:20px;font:inherit}
+button{border:0;background:#075e54;color:#fff;border-radius:20px;padding:0 18px;font:inherit}
+small{padding:6px 12px;color:#667}
+</style></head><body><main>
+<header>Pet Caju · simulador do assistente</header>
+<div id="log"><div class="b bot">Escreva como se fosse no WhatsApp. Ex.: "quanto custa o banho de um cachorro médio?"</div></div>
+<form id="f"><input id="t" autocomplete="off" placeholder="Mensagem"><button>Enviar</button></form>
+<small>Dados fictícios. Digite ATENDENTE para simular a transferência para uma pessoa.</small>
+</main><script>
+const log=document.getElementById("log"),user="web-"+Math.random().toString(36).slice(2);
+function add(c,t){const d=document.createElement("div");d.className="b "+c;d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight}
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();const i=document.getElementById("t"),text=i.value.trim();if(!text)return;i.value="";add("me",text);
+const r=await fetch("/simulate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user,text})});
+const j=await r.json();add("bot",j.reply??"(uma pessoa da equipe vai responder)")};
+</script></body></html>
